@@ -10,6 +10,8 @@ def reply(text, name, rows):
     t = text.lower().strip(" !.")
     if re.search(r"chest pain|faint|can.?t breathe|difficulty breathing|confus|suicid", t):
         return "This may be an emergency. Please call your local emergency number or go to the nearest hospital now.", name
+    if re.search(r"\bappointment|\bbook(ing)?\b", t):
+        return "Open the 📅 Book Appointment tab to choose your preferred dates and a time slot.", name
     m = re.search(r"(?:my name is|call me)\s+([^\W\d_]+)", text, re.I)
     if not m and not name:
         m = re.fullmatch(r"(?:i am |i'm )?([^\W\d_]{2,20})", text.strip(" !."), re.I)
