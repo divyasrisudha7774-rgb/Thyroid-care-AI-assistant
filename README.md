@@ -31,4 +31,9 @@ Create a repository, then in this folder:
 - No AI API: chat answers come from `knowledge/`, and report explanations follow fixed rules.
 - Legacy .doc files are not supported.
 - Anyone with the app link can send email from your Gmail. Keep the app private or add a login before sharing.
+- Use hosted PostgreSQL in production; a local SQLite file on Community Cloud can be lost.
 - This is a prototype, not a certified medical device. Test with made-up reports first.
+
+## Tokens, live queue and WhatsApp
+Each booking gets a token (THY001 onwards, never reused), shown on the confirmation screen and dashboard.
+See `WHATSAPP_SETUP.md` for database migration, WhatsApp setup, reminders and testing.
